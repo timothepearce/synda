@@ -193,9 +193,9 @@ class Step(SQLModel, table=True):
                 return deduplicate_adapter.validate_python(self.step_config)
 
             case "metadata":
-                from synda.config.metadata import Metadata
+                from synda.config.metadata import metadata_adapter
 
-                return Metadata.model_validate(self.step_config)
+                return metadata_adapter.validate_python(self.step_config)
 
             case _:
                 raise ValueError(f"Unknown step type: {self.type}")
